@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
+test.db
+*.db
+.mypy_cache/
+
+# LaTeX (docs)
+docs/*.aux
+docs/*.log
+docs/*.out
+docs/*.toc

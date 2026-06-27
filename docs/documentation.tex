@@ -1,0 +1,1121 @@
+\documentclass[12pt,a4paper]{report}
+
+% -- Paquetes ----------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{mdframed}
+\usepackage{amsmath}
+\usepackage{microtype}
+\usepackage{lmodern}
+\usepackage{float}
+\usepackage{caption}
+
+% -- Geometría ---------------------------------------------------------------
+\geometry{
+  top=2.5cm, bottom=2.5cm,
+  left=3cm,  right=2.5cm,
+  headheight=15pt
+}
+
+% -- Colores -----------------------------------------------------------------
+\definecolor{primary}{RGB}{99,102,241}
+\definecolor{secondary}{RGB}{55,65,81}
+\definecolor{codebg}{RGB}{30,30,30}
+\definecolor{codegreen}{RGB}{80,200,120}
+\definecolor{codeorange}{RGB}{255,165,80}
+\definecolor{codeblue}{RGB}{100,180,255}
+\definecolor{codeyellow}{RGB}{255,220,80}
+\definecolor{codegray}{RGB}{160,160,160}
+\definecolor{codered}{RGB}{255,100,100}
+\definecolor{lightbg}{RGB}{245,245,250}
+\definecolor{bordercol}{RGB}{200,200,220}
+
+% -- Listings ----------------------------------------------------------------
+\lstdefinestyle{python}{
+  language=Python,
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\small\color{white},
+  keywordstyle=\color{codeblue}\bfseries,
+  stringstyle=\color{codegreen},
+  commentstyle=\color{codegray}\itshape,
+  numberstyle=\tiny\color{codegray},
+  numbers=left,
+  numbersep=8pt,
+  frame=single,
+  framerule=0pt,
+  rulecolor=\color{codebg},
+  breaklines=true,
+  breakatwhitespace=true,
+  showstringspaces=false,
+  tabsize=4,
+  captionpos=b,
+  xleftmargin=12pt,
+  morekeywords={async,await,from,import,as,None,True,False,self,Optional,
+                Mapped,mapped\_column,relationship,Depends,HTTPException,
+                status,APIRouter,BaseModel,Field},
+}
+
+\lstdefinestyle{bash}{
+  language=bash,
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\small\color{codegreen},
+  keywordstyle=\color{codeyellow}\bfseries,
+  commentstyle=\color{codegray}\itshape,
+  numberstyle=\tiny\color{codegray},
+  frame=single,
+  framerule=0pt,
+  rulecolor=\color{codebg},
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=2,
+  xleftmargin=12pt,
+}
+
+\lstdefinestyle{yaml}{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\small\color{white},
+  keywordstyle=\color{codeorange},
+  stringstyle=\color{codegreen},
+  commentstyle=\color{codegray}\itshape,
+  frame=single,
+  framerule=0pt,
+  rulecolor=\color{codebg},
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=2,
+  xleftmargin=12pt,
+}
+
+\lstset{style=python}
+
+% -- Hyperref ----------------------------------------------------------------
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  urlcolor=primary,
+  citecolor=primary,
+  pdftitle={Task API --- Documentacion Tecnica},
+  pdfauthor={PurppleAlien},
+}
+
+% -- Encabezado / Pie --------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{secondary}{Task API -- Documentacion Tecnica}}
+\fancyhead[R]{\small\textcolor{secondary}{\leftmark}}
+\fancyfoot[C]{\small\textcolor{secondary}{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% -- Secciones con color ------------------------------------------------------
+\titleformat{\chapter}[hang]
+  {\Huge\bfseries\color{primary}}
+  {\thechapter.}{12pt}{}
+\titleformat{\section}[hang]
+  {\Large\bfseries\color{secondary}}
+  {\thesection}{10pt}{}
+\titleformat{\subsection}[hang]
+  {\large\bfseries\color{secondary}}
+  {\thesubsection}{8pt}{}
+
+% -- Caja de info -------------------------------------------------------------
+\tcbuselibrary{skins,breakable}
+\newtcolorbox{infobox}[1][]{
+  colback=lightbg, colframe=primary,
+  arc=4pt, boxrule=1pt,
+  title=#1, fonttitle=\bfseries\color{primary},
+  breakable
+}
+
+\newtcolorbox{notebox}{
+  colback=lightbg, colframe=bordercol,
+  arc=4pt, boxrule=0.5pt,
+  breakable
+}
+
+% ============================================================================
+\begin{document}
+
+% -- Portada ------------------------------------------------------------------
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\Huge\bfseries\color{primary} Task API}\par\vspace{0.5cm}
+  {\LARGE\color{secondary} Documentación Técnica}\par\vspace{0.3cm}
+  {\large\color{secondary} Sistema de Gestión de Tareas con Autenticación JWT}\par
+  \vspace{2cm}
+  \rule{\linewidth}{1pt}\par\vspace{0.5cm}
+  \begin{tabular}{rl}
+    \textbf{Stack:}      & FastAPI -- PostgreSQL -- SQLAlchemy -- Docker \\[4pt]
+    \textbf{Lenguaje:}   & Python 3.12 \\[4pt]
+    \textbf{Versión:}    & 1.0.0 \\[4pt]
+    \textbf{Autor:}      & PurppleAlien \\[4pt]
+    \textbf{Fecha:}      & Abril 2025 \\
+  \end{tabular}\par
+  \vspace{0.5cm}
+  \rule{\linewidth}{1pt}\par
+  \vfill
+  \small\color{secondary}
+  Repositorio: \texttt{repositorios de git/task-api}
+\end{titlepage}
+
+% -- Tabla de contenidos ----------------------------------------------------
+\tableofcontents
+\newpage
+
+% ============================================================================
+\chapter{Introducción}
+
+\section{Descripción del Proyecto}
+
+\textbf{Task API} es una API REST de producción desarrollada en Python con el framework FastAPI. Implementa un sistema completo de gestión de tareas multi-usuario con autenticación basada en JSON Web Tokens (JWT), persistencia en PostgreSQL y despliegue containerizado con Docker.
+
+El objetivo del proyecto es demostrar una arquitectura de backend profesional, cubriendo los patrones de diseño fundamentales de la industria:
+
+\begin{itemize}[leftmargin=*]
+  \item Autenticación stateless con tokens de acceso y refresco
+  \item Control de acceso basado en roles (RBAC): \texttt{admin} y \texttt{user}
+  \item Operaciones CRUD completas con validación estricta
+  \item Aislamiento de datos por usuario
+  \item Migraciones de base de datos con Alembic
+  \item Suite de pruebas automatizadas (22 tests)
+  \item Documentación automática vía OpenAPI (Swagger / ReDoc)
+\end{itemize}
+
+\section{Motivación}
+
+Este proyecto forma parte de un portafolio de ingeniería de software orientado a demostrar competencias en:
+
+\begin{enumerate}[leftmargin=*]
+  \item Diseño de APIs RESTful siguiendo convenciones HTTP estándar
+  \item Programación asíncrona en Python con \texttt{async/await}
+  \item Seguridad: hashing de contraseñas, JWT con expiración, validación de entrada
+  \item Persistencia: ORM con tipado estático (SQLAlchemy 2.0), migraciones reproducibles
+  \item DevOps básico: containerización con Docker Compose
+  \item Calidad: pruebas automatizadas con pytest y cobertura de casos críticos
+\end{enumerate}
+
+\section{Alcance}
+
+\begin{table}[H]
+\centering
+\caption{Funcionalidades implementadas}
+\begin{tabular}{lll}
+\toprule
+\textbf{Módulo} & \textbf{Funcionalidad} & \textbf{Estado} \\
+\midrule
+Autenticación & Registro, login, refresh, me & \textcolor{codegreen}{Implementado} \\
+Usuarios      & Perfil, actualización, admin & \textcolor{codegreen}{Implementado} \\
+Tareas        & CRUD completo con filtros    & \textcolor{codegreen}{Implementado} \\
+Roles         & Admin / User RBAC            & \textcolor{codegreen}{Implementado} \\
+Base de datos & PostgreSQL + Alembic         & \textcolor{codegreen}{Implementado} \\
+Docker        & Compose multi-servicio       & \textcolor{codegreen}{Implementado} \\
+Tests         & 22 pruebas automatizadas     & \textcolor{codegreen}{Implementado} \\
+Documentación & Swagger UI + ReDoc           & \textcolor{codegreen}{Implementado} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\chapter{Arquitectura}
+
+\section{Visión General}
+
+El proyecto sigue una arquitectura en capas (Layered Architecture) adaptada para APIs REST:
+
+\begin{center}
+\begin{tabular}{|c|}
+\hline
+\textbf{Cliente} (Swagger UI / Frontend / Postman) \\
+\hline
+$\downarrow$ HTTP \\
+\hline
+\textbf{Routers} --- Entrada HTTP, validación de esquemas \\
+\hline
+\textbf{Dependencies} --- Autenticación, autorización \\
+\hline
+\textbf{Services / Routers} --- Lógica de negocio \\
+\hline
+\textbf{Models} --- ORM SQLAlchemy \\
+\hline
+\textbf{Base de datos} --- PostgreSQL \\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Estructura de Directorios}
+
+\begin{notebox}
+\begin{verbatim}
+task-api/
++-- app/
+|   +-- __init__.py
+|   +-- main.py            # Instancia FastAPI, CORS, routers
+|   +-- config.py          # Settings via pydantic-settings (.env)
+|   +-- database.py        # Motor async, sesion, get_db
+|   +-- dependencies.py    # get_current_user, require_admin
+|   +-- models/
+|   |   +-- base.py        # DeclarativeBase de SQLAlchemy
+|   |   +-- user.py        # Modelo User + enum UserRole
+|   |   +-- task.py        # Modelo Task + enums status/prioridad
+|   +-- schemas/
+|   |   +-- auth.py        # RegisterRequest, LoginRequest, TokenResponse
+|   |   +-- user.py        # UserRead, UserUpdate
+|   |   +-- task.py        # TaskCreate, TaskRead, TaskListResponse
+|   +-- routers/
+|   |   +-- auth.py        # /auth/* endpoints
+|   |   +-- users.py       # /users/* endpoints
+|   |   +-- tasks.py       # /tasks/* endpoints
+|   +-- utils/
+|       +-- security.py    # bcrypt, JWT encode/decode
++-- alembic/
+|   +-- env.py             # Configuracion async de Alembic
+|   +-- script.py.mako     # Template de migraciones
+|   +-- versions/
+|       +-- 001_initial_tables.py
++-- tests/
+|   +-- conftest.py        # Fixtures: DB, cliente HTTP, auth_headers
+|   +-- test_auth.py       # 11 pruebas de autenticacion
+|   +-- test_tasks.py      # 11 pruebas de tareas
++-- docs/
+|   +-- documentation.tex  # Este documento
++-- .env                   # Variables de entorno (no en git)
++-- .env.example           # Plantilla de variables
++-- .gitignore
++-- alembic.ini
++-- docker-compose.yml
++-- Dockerfile
++-- pytest.ini
++-- requirements.txt
+\end{verbatim}
+\end{notebox}
+
+\section{Flujo de una Petición}
+
+El ciclo completo de una petición autenticada sigue este camino:
+
+\begin{enumerate}[leftmargin=*]
+  \item El cliente envía \texttt{POST /tasks} con cabecera \texttt{Authorization: Bearer <token>}
+  \item FastAPI extrae el token mediante \texttt{OAuth2PasswordBearer}
+  \item La dependencia \texttt{get\_current\_user} decodifica el JWT y carga el usuario de la DB
+  \item El router valida el cuerpo de la petición contra el schema Pydantic (\texttt{TaskCreate})
+  \item Se crea la instancia \texttt{Task} con \texttt{owner\_id = current\_user.id}
+  \item SQLAlchemy persiste el registro en PostgreSQL
+  \item FastAPI serializa la respuesta usando \texttt{TaskRead} y devuelve \texttt{201 Created}
+\end{enumerate}
+
+\section{Decisiones de Diseño}
+
+\subsection{SQLAlchemy Async}
+
+Se utilizó la capa asíncrona de SQLAlchemy 2.0 (\texttt{create\_async\_engine}, \texttt{async\_sessionmaker}) en lugar de la versión síncrona. Esto permite que FastAPI maneje múltiples peticiones concurrentes sin bloquear el event loop mientras espera I/O de la base de datos.
+
+\subsection{Separación Schemas / Models}
+
+Los \textbf{Models} (SQLAlchemy) representan la estructura interna de la base de datos. Los \textbf{Schemas} (Pydantic) representan los contratos de la API. Esta separación evita exponer campos internos (como \texttt{hashed\_password}) y permite evolucionar el schema de la API independientemente del schema de la DB.
+
+\subsection{Dependencias de FastAPI}
+
+El sistema de inyección de dependencias de FastAPI se usa para:
+\begin{itemize}
+  \item Proveer la sesión de base de datos (\texttt{get\_db})
+  \item Autenticar peticiones (\texttt{get\_current\_user})
+  \item Verificar roles (\texttt{require\_admin})
+\end{itemize}
+
+Esto mantiene los routers limpios y las responsabilidades separadas.
+
+% ============================================================================
+\chapter{Stack Tecnológico}
+
+\section{Dependencias Principales}
+
+\begin{table}[H]
+\centering
+\caption{Dependencias de producción}
+\begin{tabular}{lll}
+\toprule
+\textbf{Paquete} & \textbf{Versión} & \textbf{Propósito} \\
+\midrule
+\texttt{fastapi}           & $\geq$0.115 & Framework web ASGI \\
+\texttt{uvicorn[standard]} & $\geq$0.32  & Servidor ASGI con WebSockets \\
+\texttt{sqlalchemy[asyncio]}& $\geq$2.0.36 & ORM con soporte async \\
+\texttt{asyncpg}           & $\geq$0.30  & Driver PostgreSQL async \\
+\texttt{alembic}           & $\geq$1.14  & Migraciones de base de datos \\
+\texttt{pydantic[email]}   & $\geq$2.10  & Validación de datos y schemas \\
+\texttt{pydantic-settings} & $\geq$2.7   & Configuración via .env \\
+\texttt{python-jose[cryptography]} & $\geq$3.3 & Generación/verificación JWT \\
+\texttt{bcrypt}            & $\geq$4.0   & Hash de contraseñas \\
+\texttt{python-multipart}  & $\geq$0.0.20 & Soporte form-data \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Dependencias de desarrollo y pruebas}
+\begin{tabular}{lll}
+\toprule
+\textbf{Paquete} & \textbf{Versión} & \textbf{Propósito} \\
+\midrule
+\texttt{pytest}         & $\geq$8.3  & Framework de pruebas \\
+\texttt{pytest-asyncio} & $\geq$0.25 & Soporte async para pytest \\
+\texttt{httpx}          & $\geq$0.28 & Cliente HTTP async para tests \\
+\texttt{aiosqlite}      & $\geq$0.20 & SQLite async para DB de tests \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Infraestructura}
+
+\begin{table}[H]
+\centering
+\caption{Infraestructura del proyecto}
+\begin{tabular}{ll}
+\toprule
+\textbf{Componente} & \textbf{Detalle} \\
+\midrule
+Base de datos (prod) & PostgreSQL 16 Alpine \\
+Base de datos (test) & SQLite en memoria via aiosqlite \\
+Containerización     & Docker + Docker Compose \\
+Runtime Python       & Python 3.12-slim \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\chapter{Modelos de Datos}
+
+\section{Modelo User}
+
+\begin{lstlisting}[style=python, caption=app/models/user.py]
+class UserRole(str, enum.Enum):
+    ADMIN = "admin"
+    USER  = "user"
+
+class User(Base):
+    __tablename__ = "users"
+
+    id              : Mapped[int]       # PK autoincrement
+    email           : Mapped[str]       # unique, index, max 255
+    username        : Mapped[str]       # unique, index, max 50
+    hashed_password : Mapped[str]       # bcrypt hash
+    role            : Mapped[UserRole]  # default: USER
+    is_active       : Mapped[bool]      # default: True
+    created_at      : Mapped[datetime]  # server_default: now()
+    updated_at      : Mapped[datetime]  # server_default + onupdate
+
+    tasks : Mapped[list[Task]]  # relationship one-to-many
+\end{lstlisting}
+
+\subsection{Campos y Restricciones}
+
+\begin{table}[H]
+\centering
+\caption{Campos del modelo User}
+\begin{tabular}{llll}
+\toprule
+\textbf{Campo} & \textbf{Tipo SQL} & \textbf{Restricción} & \textbf{Default} \\
+\midrule
+\texttt{id}               & INTEGER     & PK, autoincrement     & ---        \\
+\texttt{email}            & VARCHAR(255) & UNIQUE, NOT NULL, INDEX & ---       \\
+\texttt{username}         & VARCHAR(50)  & UNIQUE, NOT NULL, INDEX & ---       \\
+\texttt{hashed\_password} & VARCHAR(255) & NOT NULL              & ---        \\
+\texttt{role}             & ENUM        & NOT NULL              & \texttt{user}  \\
+\texttt{is\_active}       & BOOLEAN     & NOT NULL              & \texttt{true}  \\
+\texttt{created\_at}      & DATETIME    & NOT NULL              & \texttt{now()} \\
+\texttt{updated\_at}      & DATETIME    & NOT NULL              & \texttt{now()} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Modelo Task}
+
+\begin{lstlisting}[style=python, caption=app/models/task.py]
+class TaskStatus(str, enum.Enum):
+    PENDING     = "pending"
+    IN_PROGRESS = "in_progress"
+    DONE        = "done"
+    CANCELLED   = "cancelled"
+
+class TaskPriority(str, enum.Enum):
+    LOW    = "low"
+    MEDIUM = "medium"
+    HIGH   = "high"
+
+class Task(Base):
+    __tablename__ = "tasks"
+
+    id          : Mapped[int]             # PK autoincrement
+    title       : Mapped[str]             # max 200 chars
+    description : Mapped[Optional[str]]   # nullable, TEXT
+    status      : Mapped[TaskStatus]      # default: PENDING
+    priority    : Mapped[TaskPriority]    # default: MEDIUM
+    due_date    : Mapped[Optional[date]]  # nullable
+    owner_id    : Mapped[int]             # FK users.id CASCADE
+    created_at  : Mapped[datetime]
+    updated_at  : Mapped[datetime]
+
+    owner : Mapped[User]  # relationship many-to-one
+\end{lstlisting}
+
+\subsection{Relación entre Modelos}
+
+Un \texttt{User} puede tener múltiples \texttt{Task}. La relación es \textbf{one-to-many} con eliminación en cascada: al eliminar un usuario, sus tareas se eliminan automáticamente (\texttt{ON DELETE CASCADE}).
+
+\begin{center}
+\texttt{User} $\xrightarrow{\text{1}}$ \texttt{Task (many)}
+\end{center}
+
+La FK \texttt{owner\_id} está indexada para acelerar consultas del tipo \texttt{SELECT * FROM tasks WHERE owner\_id = ?}.
+
+% ============================================================================
+\chapter{Sistema de Autenticación}
+
+\section{Arquitectura JWT}
+
+El sistema implementa autenticación stateless mediante JSON Web Tokens (RFC 7519). Se emiten dos tipos de token:
+
+\begin{table}[H]
+\centering
+\caption{Tipos de token JWT}
+\begin{tabular}{lll}
+\toprule
+\textbf{Token} & \textbf{Expiración} & \textbf{Uso} \\
+\midrule
+Access Token  & 30 minutos & Autorizar peticiones a la API \\
+Refresh Token & 7 días     & Obtener nuevos access tokens \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Flujo de Autenticación}
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Registro}: El cliente envía email, username y password. La API valida que no existan duplicados y almacena el hash bcrypt de la contraseña.
+  \item \textbf{Login}: El cliente envía credenciales. La API verifica el hash con \texttt{bcrypt.checkpw()} y emite un par access/refresh token.
+  \item \textbf{Petición autenticada}: El cliente incluye el access token en \texttt{Authorization: Bearer <token>}. La dependencia \texttt{get\_current\_user} lo decodifica y carga el usuario.
+  \item \textbf{Refresco}: Cuando el access token expira, el cliente usa el refresh token en \texttt{POST /auth/refresh} para obtener un nuevo par de tokens.
+\end{enumerate}
+
+\section{Implementación de Seguridad}
+
+\begin{lstlisting}[style=python, caption=app/utils/security.py]
+import bcrypt
+from jose import jwt
+from datetime import datetime, timedelta, timezone
+
+def hash_password(password: str) -> str:
+    return bcrypt.hashpw(password.encode(), bcrypt.gensalt()).decode()
+
+def verify_password(plain: str, hashed: str) -> bool:
+    return bcrypt.checkpw(plain.encode(), hashed.encode())
+
+def create_access_token(user_id: int) -> str:
+    expire = datetime.now(timezone.utc) + timedelta(
+        minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES
+    )
+    payload = {"sub": str(user_id), "type": "access", "exp": expire}
+    return jwt.encode(payload, settings.SECRET_KEY, settings.ALGORITHM)
+
+def create_refresh_token(user_id: int) -> str:
+    expire = datetime.now(timezone.utc) + timedelta(
+        days=settings.REFRESH_TOKEN_EXPIRE_DAYS
+    )
+    payload = {"sub": str(user_id), "type": "refresh", "exp": expire}
+    return jwt.encode(payload, settings.SECRET_KEY, settings.ALGORITHM)
+
+def decode_token(token: str) -> dict:
+    return jwt.decode(token, settings.SECRET_KEY,
+                      algorithms=[settings.ALGORITHM])
+\end{lstlisting}
+
+\subsection{Consideraciones de Seguridad}
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{bcrypt}: Se usa bcrypt con salt aleatorio por defecto. El costo computacional es intencionalmente alto para dificultar ataques de fuerza bruta.
+  \item \textbf{Payload mínimo}: El JWT solo almacena \texttt{sub} (user\_id) y \texttt{type}. No se almacena información sensible en el token.
+  \item \textbf{Verificación de tipo}: Cada dependencia verifica que el campo \texttt{type} del token sea el esperado (\texttt{access} o \texttt{refresh}), evitando que un refresh token sea usado como access token.
+  \item \textbf{timezone-aware}: Se usa \texttt{datetime.now(timezone.utc)} en lugar de \texttt{datetime.utcnow()} para evitar ambigüedades.
+\end{itemize}
+
+\section{Control de Acceso por Roles}
+
+\begin{lstlisting}[style=python, caption=app/dependencies.py]
+async def get_current_user(
+    token: str = Depends(oauth2_scheme),
+    db: AsyncSession = Depends(get_db),
+) -> User:
+    try:
+        payload = decode_token(token)
+        if payload.get("type") != "access":
+            raise _UNAUTHORIZED
+        user_id = payload.get("sub")
+    except JWTError:
+        raise _UNAUTHORIZED
+
+    user = await db.get(User, int(user_id))
+    if user is None or not user.is_active:
+        raise _UNAUTHORIZED
+    return user
+
+async def require_admin(
+    current_user: User = Depends(get_current_user)
+) -> User:
+    if current_user.role != UserRole.ADMIN:
+        raise HTTPException(
+            status_code=403,
+            detail="Administrator access required"
+        )
+    return current_user
+\end{lstlisting}
+
+Los endpoints de administración usan \texttt{Depends(require\_admin)} que internamente encadena \texttt{get\_current\_user}, verificando primero autenticación y luego autorización.
+
+% ============================================================================
+\chapter{API Endpoints}
+
+\section{Autenticación --- \texttt{/auth}}
+
+\begin{table}[H]
+\centering
+\caption{Endpoints de autenticación}
+\begin{tabular}{lllp{5cm}}
+\toprule
+\textbf{Método} & \textbf{Ruta} & \textbf{Auth} & \textbf{Descripción} \\
+\midrule
+POST & \texttt{/auth/register} & No & Crear nueva cuenta de usuario \\
+POST & \texttt{/auth/login}    & No & Login con email/password, devuelve tokens \\
+POST & \texttt{/auth/refresh}  & No & Renovar access token con refresh token \\
+GET  & \texttt{/auth/me}       & Sí & Perfil del usuario autenticado \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{POST /auth/register}
+
+\textbf{Body:}
+\begin{lstlisting}[style=yaml]
+{
+  "email": "usuario@ejemplo.com",
+  "username": "usuario",          // min 3 chars, alfanumerico
+  "password": "contraseña123"     // min 8 chars
+}
+\end{lstlisting}
+
+\textbf{Respuesta 201:}
+\begin{lstlisting}[style=yaml]
+{
+  "id": 1,
+  "email": "usuario@ejemplo.com",
+  "username": "usuario",
+  "role": "user",
+  "is_active": true,
+  "created_at": "2025-04-25T10:00:00"
+}
+\end{lstlisting}
+
+\subsection{POST /auth/login}
+
+\textbf{Respuesta 200:}
+\begin{lstlisting}[style=yaml]
+{
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "token_type": "bearer"
+}
+\end{lstlisting}
+
+\section{Usuarios --- \texttt{/users}}
+
+\begin{table}[H]
+\centering
+\caption{Endpoints de usuarios}
+\begin{tabular}{lllp{5cm}}
+\toprule
+\textbf{Método} & \textbf{Ruta} & \textbf{Auth} & \textbf{Descripción} \\
+\midrule
+GET    & \texttt{/users/me}       & User  & Ver perfil propio \\
+PUT    & \texttt{/users/me}       & User  & Actualizar perfil (username, email, password) \\
+GET    & \texttt{/users}          & Admin & Listar todos los usuarios \\
+GET    & \texttt{/users/\{id\}}   & Admin & Ver usuario por ID \\
+DELETE & \texttt{/users/\{id\}}   & Admin & Eliminar usuario (no puede eliminarse a sí mismo) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Tareas --- \texttt{/tasks}}
+
+\begin{table}[H]
+\centering
+\caption{Endpoints de tareas}
+\begin{tabular}{lllp{5cm}}
+\toprule
+\textbf{Método} & \textbf{Ruta} & \textbf{Auth} & \textbf{Descripción} \\
+\midrule
+GET    & \texttt{/tasks}          & User & Listar tareas propias (con filtros) \\
+POST   & \texttt{/tasks}          & User & Crear nueva tarea \\
+GET    & \texttt{/tasks/\{id\}}   & User & Ver tarea por ID (solo propias) \\
+PUT    & \texttt{/tasks/\{id\}}   & User & Actualizar tarea (solo propias) \\
+DELETE & \texttt{/tasks/\{id\}}   & User & Eliminar tarea (solo propias) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{GET /tasks --- Parámetros de Filtrado}
+
+\begin{table}[H]
+\centering
+\caption{Query parameters de GET /tasks}
+\begin{tabular}{lll}
+\toprule
+\textbf{Parámetro} & \textbf{Tipo} & \textbf{Valores aceptados} \\
+\midrule
+\texttt{status}   & string & \texttt{pending}, \texttt{in\_progress}, \texttt{done}, \texttt{cancelled} \\
+\texttt{priority} & string & \texttt{low}, \texttt{medium}, \texttt{high} \\
+\texttt{skip}     & int    & $\geq 0$ (default: 0) \\
+\texttt{limit}    & int    & 1--100 (default: 20) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Ejemplo:} \texttt{GET /tasks?status=pending\&priority=high\&limit=10}
+
+\subsection{POST /tasks --- Body}
+
+\begin{lstlisting}[style=yaml]
+{
+  "title": "Implementar endpoint de tareas",
+  "description": "CRUD completo con filtros por status y prioridad",
+  "status": "in_progress",    // opcional, default: "pending"
+  "priority": "high",         // opcional, default: "medium"
+  "due_date": "2025-05-01"    // opcional, formato YYYY-MM-DD
+}
+\end{lstlisting}
+
+\subsection{Respuesta Lista de Tareas}
+
+\begin{lstlisting}[style=yaml]
+{
+  "items": [
+    {
+      "id": 1,
+      "title": "Implementar endpoint",
+      "description": "...",
+      "status": "in_progress",
+      "priority": "high",
+      "due_date": "2025-05-01",
+      "owner_id": 1,
+      "created_at": "2025-04-25T10:00:00",
+      "updated_at": "2025-04-25T10:05:00"
+    }
+  ],
+  "total": 42,
+  "skip": 0,
+  "limit": 20
+}
+\end{lstlisting}
+
+\section{Salud --- \texttt{/health}}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lll}
+\toprule
+\textbf{Método} & \textbf{Ruta} & \textbf{Descripción} \\
+\midrule
+GET & \texttt{/}       & Estado del servicio y versión \\
+GET & \texttt{/health} & Health check para orquestadores \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\chapter{Base de Datos y Migraciones}
+
+\section{Configuración de la Conexión}
+
+\begin{lstlisting}[style=python, caption=app/database.py]
+from sqlalchemy.ext.asyncio import (
+    create_async_engine, async_sessionmaker, AsyncSession
+)
+
+engine = create_async_engine(
+    settings.DATABASE_URL,   # postgresql+asyncpg://...
+    echo=settings.DEBUG,     # logs SQL en modo debug
+    pool_pre_ping=True,      # verifica conexiones antes de usarlas
+)
+
+AsyncSessionLocal = async_sessionmaker(
+    engine,
+    class_=AsyncSession,
+    expire_on_commit=False,  # evita lazy-loading post-commit
+)
+
+async def get_db():
+    async with AsyncSessionLocal() as session:
+        try:
+            yield session
+            await session.commit()    # commit al final si no hay error
+        except Exception:
+            await session.rollback()  # rollback ante cualquier excepcion
+            raise
+\end{lstlisting}
+
+El patrón \texttt{async with session} garantiza que la sesión se cierre correctamente incluso ante excepciones.
+
+\section{Migraciones con Alembic}
+
+Alembic gestiona los cambios de esquema de forma incremental y reproducible. La configuración async en \texttt{alembic/env.py} permite ejecutar migraciones usando el mismo motor asíncrono del proyecto.
+
+\subsection{Migración Inicial}
+
+\begin{lstlisting}[style=python, caption=alembic/versions/001\_initial\_tables.py (fragmento)]
+def upgrade() -> None:
+    op.create_table("users",
+        sa.Column("id", sa.Integer(), primary_key=True),
+        sa.Column("email", sa.String(255), unique=True, nullable=False),
+        sa.Column("username", sa.String(50), unique=True, nullable=False),
+        sa.Column("hashed_password", sa.String(255), nullable=False),
+        sa.Column("role", sa.Enum("admin", "user", name="userrole"),
+                  nullable=False, server_default="user"),
+        sa.Column("is_active", sa.Boolean(), server_default="true"),
+        sa.Column("created_at", sa.DateTime(),
+                  server_default=sa.text("now()")),
+        sa.Column("updated_at", sa.DateTime(),
+                  server_default=sa.text("now()")),
+    )
+    op.create_index("ix_users_email", "users", ["email"])
+    op.create_index("ix_users_username", "users", ["username"])
+    # ... tabla tasks similar ...
+
+def downgrade() -> None:
+    op.drop_table("tasks")
+    op.drop_table("users")
+    op.execute("DROP TYPE IF EXISTS taskstatus")
+    op.execute("DROP TYPE IF EXISTS taskpriority")
+    op.execute("DROP TYPE IF EXISTS userrole")
+\end{lstlisting}
+
+\subsection{Comandos Alembic}
+
+\begin{lstlisting}[style=bash]
+# Aplicar todas las migraciones pendientes
+alembic upgrade head
+
+# Ver estado actual
+alembic current
+
+# Revertir ultima migracion
+alembic downgrade -1
+
+# Generar nueva migracion automatica
+alembic revision --autogenerate -m "add tags table"
+\end{lstlisting}
+
+% ============================================================================
+\chapter{Docker y Despliegue}
+
+\section{Dockerfile}
+
+\begin{lstlisting}[style=bash, caption=Dockerfile]
+FROM python:3.12-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+EXPOSE 8000
+
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+\end{lstlisting}
+
+Se usa \texttt{python:3.12-slim} para minimizar el tamaño de la imagen. Las dependencias se copian e instalan antes del código fuente para aprovechar el cache de capas de Docker.
+
+\section{Docker Compose}
+
+\begin{lstlisting}[style=yaml, caption=docker-compose.yml]
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://taskuser:taskpass@db:5432/taskdb
+    depends_on:
+      db:
+        condition: service_healthy
+    command: >
+      sh -c "alembic upgrade head &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+    volumes:
+      - .:/app
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: taskuser
+      POSTGRES_PASSWORD: taskpass
+      POSTGRES_DB: taskdb
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U taskuser -d taskdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:
+\end{lstlisting}
+
+\subsection{Puntos Clave del Compose}
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{service\_healthy}: La API no arranca hasta que PostgreSQL responde correctamente al \texttt{pg\_isready}. Esto evita errores de conexión al iniciar.
+  \item \textbf{Migraciones en startup}: El comando ejecuta \texttt{alembic upgrade head} antes de iniciar uvicorn. Las migraciones son idempotentes, por lo que se ejecutan con seguridad en cada arranque.
+  \item \textbf{Variable override}: \texttt{environment.DATABASE\_URL} en el servicio \texttt{api} sobreescribe el valor del \texttt{.env}, permitiendo usar \texttt{@db:5432} (nombre del servicio Docker) en lugar de \texttt{localhost}.
+  \item \textbf{Volume con bind mount}: \texttt{- .:/app} sincroniza el código local con el container, activando el hot-reload de uvicorn durante desarrollo.
+\end{itemize}
+
+% ============================================================================
+\chapter{Suite de Pruebas}
+
+\section{Configuración}
+
+Las pruebas usan SQLite in-memory via \texttt{aiosqlite} como base de datos, evitando dependencia de PostgreSQL durante el CI/CD.
+
+\begin{lstlisting}[style=python, caption=tests/conftest.py]
+TEST_DATABASE_URL = "sqlite+aiosqlite:///./test.db"
+
+_engine = create_async_engine(TEST_DATABASE_URL, echo=False)
+_TestSession = async_sessionmaker(_engine, expire_on_commit=False)
+
+async def override_get_db():
+    async with _TestSession() as session:
+        try:
+            yield session
+            await session.commit()
+        except Exception:
+            await session.rollback()
+            raise
+
+# Sobrescribe la dependencia de DB en FastAPI
+app.dependency_overrides[get_db] = override_get_db
+
+@pytest_asyncio.fixture(scope="function", autouse=True)
+async def setup_database():
+    async with _engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
+    yield
+    async with _engine.begin() as conn:
+        await conn.run_sync(Base.metadata.drop_all)
+\end{lstlisting}
+
+Cada prueba crea y destruye las tablas, garantizando aislamiento total.
+
+\section{Pruebas de Autenticación}
+
+\begin{table}[H]
+\centering
+\caption{Casos de prueba --- test\_auth.py}
+\begin{tabular}{lp{7cm}}
+\toprule
+\textbf{Test} & \textbf{Descripción} \\
+\midrule
+\texttt{test\_register\_success}            & Registro exitoso devuelve 201 sin exponer campos internos \\
+\texttt{test\_register\_duplicate\_email}   & Email duplicado devuelve 400 \\
+\texttt{test\_register\_duplicate\_username}& Username duplicado devuelve 400 \\
+\texttt{test\_register\_weak\_password}     & Password menor a 8 chars devuelve 422 \\
+\texttt{test\_login\_success}               & Login correcto devuelve access y refresh token \\
+\texttt{test\_login\_wrong\_password}       & Password incorrecta devuelve 401 \\
+\texttt{test\_login\_unknown\_email}        & Email inexistente devuelve 401 \\
+\texttt{test\_refresh\_token}               & Refresh token válido devuelve nuevo access token \\
+\texttt{test\_refresh\_with\_access\_token\_fails} & Access token rechazado como refresh token \\
+\texttt{test\_me\_authenticated}            & /auth/me devuelve datos del usuario autenticado \\
+\texttt{test\_me\_unauthenticated}          & /auth/me sin token devuelve 401 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Pruebas de Tareas}
+
+\begin{table}[H]
+\centering
+\caption{Casos de prueba --- test\_tasks.py}
+\begin{tabular}{lp{7cm}}
+\toprule
+\textbf{Test} & \textbf{Descripción} \\
+\midrule
+\texttt{test\_create\_task}                  & Creación con campos mínimos \\
+\texttt{test\_create\_task\_with\_all\_fields} & Creación con todos los campos \\
+\texttt{test\_list\_tasks}                   & Listado devuelve items y total \\
+\texttt{test\_filter\_tasks\_by\_status}     & Filtro por status funciona correctamente \\
+\texttt{test\_filter\_tasks\_by\_priority}   & Filtro por prioridad funciona correctamente \\
+\texttt{test\_get\_task}                     & Obtener tarea por ID \\
+\texttt{test\_get\_nonexistent\_task}        & Tarea inexistente devuelve 404 \\
+\texttt{test\_update\_task}                  & Actualización parcial de tarea \\
+\texttt{test\_delete\_task}                  & Eliminación verifica con GET posterior \\
+\texttt{test\_cannot\_access\_other\_users\_task} & Aislamiento entre usuarios devuelve 404 \\
+\texttt{test\_tasks\_unauthorized}           & Sin token devuelve 401 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Ejecución}
+
+\begin{lstlisting}[style=bash]
+# Activar entorno virtual
+source .venv/bin/activate
+
+# Ejecutar todos los tests con verbose
+pytest tests/ -v
+
+# Resultado esperado
+# 22 passed in ~44s
+\end{lstlisting}
+
+% ============================================================================
+\chapter{Configuración y Variables de Entorno}
+
+\begin{lstlisting}[style=python, caption=app/config.py]
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    DATABASE_URL             : str = "postgresql+asyncpg://..."
+    SECRET_KEY               : str = "change-this-in-production"
+    ALGORITHM                : str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES : int = 30
+    REFRESH_TOKEN_EXPIRE_DAYS   : int = 7
+    APP_NAME    : str  = "Task API"
+    APP_VERSION : str  = "1.0.0"
+    DEBUG       : bool = False
+
+settings = Settings()
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\caption{Variables de entorno}
+\begin{tabular}{lll}
+\toprule
+\textbf{Variable} & \textbf{Default} & \textbf{Descripción} \\
+\midrule
+\texttt{DATABASE\_URL}                & --- & URL de conexión PostgreSQL \\
+\texttt{SECRET\_KEY}                  & --- & Clave para firmar JWT (mín. 32 chars) \\
+\texttt{ALGORITHM}                    & HS256 & Algoritmo JWT \\
+\texttt{ACCESS\_TOKEN\_EXPIRE\_MINUTES} & 30  & Expiración del access token \\
+\texttt{REFRESH\_TOKEN\_EXPIRE\_DAYS}   & 7   & Expiración del refresh token \\
+\texttt{DEBUG}                        & false & Activa logs SQL de SQLAlchemy \\
+\texttt{APP\_NAME}                    & Task API & Nombre en Swagger \\
+\texttt{APP\_VERSION}                 & 1.0.0 & Versión en Swagger \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\chapter{Guía de Instalación y Uso}
+
+\section{Con Docker (Recomendado)}
+
+\begin{lstlisting}[style=bash]
+# Clonar el repositorio
+git clone <url-del-repositorio>
+cd task-api
+
+# Levantar el stack completo
+docker compose up --build
+
+# La API estara disponible en:
+# http://localhost:8000/docs   (Swagger UI)
+# http://localhost:8000/redoc  (ReDoc)
+\end{lstlisting}
+
+\section{Sin Docker (Desarrollo Local)}
+
+\begin{lstlisting}[style=bash]
+# 1. Crear entorno virtual e instalar dependencias
+python -m venv .venv
+source .venv/bin/activate          # Linux/Mac
+pip install -r requirements.txt
+
+# 2. Configurar variables de entorno
+cp .env.example .env
+# Editar .env con DATABASE_URL apuntando a localhost
+
+# 3. Aplicar migraciones
+alembic upgrade head
+
+# 4. Ejecutar la API
+uvicorn app.main:app --reload
+
+# 5. Ejecutar pruebas
+pytest tests/ -v
+\end{lstlisting}
+
+\section{Flujo de Prueba Manual}
+
+\begin{enumerate}[leftmargin=*]
+  \item Ir a \texttt{http://localhost:8000/docs}
+  \item Usar \texttt{POST /auth/register} para crear una cuenta
+  \item Usar \texttt{POST /auth/login} para obtener el access token
+  \item Click en \textbf{Authorize} (candado) y pegar: \texttt{Bearer <token>}
+  \item Usar \texttt{POST /tasks} para crear tareas
+  \item Usar \texttt{GET /tasks} con filtros para listarlas
+\end{enumerate}
+
+% ============================================================================
+\chapter{Conclusiones y Trabajo Futuro}
+
+\section{Lo que demuestra este proyecto}
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Python profesional}: Uso de tipos estáticos, async/await, Pydantic v2 con validadores personalizados
+  \item \textbf{Seguridad}: JWT con doble token, bcrypt, RBAC, aislamiento de datos por usuario
+  \item \textbf{Base de datos}: ORM moderno (SQLAlchemy 2.0 typed), migraciones reproducibles con Alembic
+  \item \textbf{Calidad}: 22 pruebas automatizadas, separación de concerns, código limpio
+  \item \textbf{DevOps}: Docker multi-servicio con healthchecks y configuración por ambiente
+  \item \textbf{Documentación}: Swagger automático + documentación técnica en LaTeX
+\end{itemize}
+
+\section{Extensiones Posibles}
+
+\begin{table}[H]
+\centering
+\caption{Posibles mejoras futuras}
+\begin{tabular}{ll}
+\toprule
+\textbf{Feature} & \textbf{Tecnología sugerida} \\
+\midrule
+Caché de respuestas          & Redis + fastapi-cache \\
+Rate limiting                & slowapi \\
+Frontend                     & Next.js + TypeScript \\
+Email de confirmación        & FastAPI-Mail + Celery \\
+WebSockets (notificaciones)  & FastAPI WebSockets \\
+Métricas                     & Prometheus + Grafana \\
+CI/CD                        & GitHub Actions \\
+Subida de archivos adjuntos  & S3 / MinIO \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
